@@ -1,0 +1,98 @@
+{
+  "months": 48,
+  "first_month": "2021-07",
+  "last_month": "2025-06",
+  "fx_first": 15.7,
+  "fx_last": 49.99,
+  "pass_through": {
+    "usd_bill_same_month": 0.105,
+    "usd_bill_same_month_se": 0.298,
+    "usd_bill_next_month": -0.312,
+    "usd_bill_next_month_se": 0.298,
+    "implied_egp_bill_same_month": 1.105,
+    "implied_egp_bill_next_month": -0.312,
+    "r_squared": 0.026,
+    "months": 46,
+    "note": "the pound bill is the dollar bill times the rate, so its response is this one plus one on the same month and the same on the lag"
+  },
+  "episodes": [
+    {
+      "month": "2022-04",
+      "fx": 18.43435714286,
+      "fx_1m": 10.2
+    },
+    {
+      "month": "2022-11",
+      "fx": 24.41434090909,
+      "fx_1m": 21.5
+    },
+    {
+      "month": "2023-01",
+      "fx": 28.55795454545,
+      "fx_1m": 15.8
+    },
+    {
+      "month": "2024-03",
+      "fx": 44.60492857143,
+      "fx_1m": 44.4
+    }
+  ],
+  "episode_paths": {
+    "0": {
+      "usd": -0.0331,
+      "egp": 0.1682
+    },
+    "1": {
+      "usd": -0.0843,
+      "egp": 0.1533
+    },
+    "2": {
+      "usd": 0.001,
+      "egp": 0.2794
+    },
+    "3": {
+      "usd": -0.1663,
+      "egp": 0.1333
+    },
+    "4": {
+      "usd": 0.0416,
+      "egp": 0.3499
+    },
+    "5": {
+      "usd": -0.1242,
+      "egp": 0.1915
+    },
+    "6": {
+      "usd": -0.0054,
+      "egp": 0.3171
+    },
+    "7": {
+      "usd": -0.0457,
+      "egp": 0.3258
+    },
+    "8": {
+      "usd": -0.0883,
+      "egp": 0.2898
+    },
+    "9": {
+      "usd": -0.006,
+      "egp": 0.4146
+    },
+    "10": {
+      "usd": -0.1008,
+      "egp": 0.3357
+    },
+    "11": {
+      "usd": -0.0827,
+      "egp": 0.3569
+    },
+    "12": {
+      "usd": -0.1208,
+      "egp": 0.3197
+    }
+  },
+  "sources": {
+    "fx": "World Bank GEM, DPANUSLCU, source 15, monthly period average",
+    "imports": "UN Comtrade, reporter 818, HS, monthly, total value USD"
+  }
+}
