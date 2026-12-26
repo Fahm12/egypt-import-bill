@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a devaluation costs an importer — Egypt, 2021 to 2025</title>
+<style>
+  :root { --ink:#16202a; --muted:#5b6b7a; --line:#dde4ea; --bg:#f7f9fb;
+          --usd:#1b5e8c; --egp:#b3541e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:36px 20px 64px; }
+  h1 { font-size:1.75rem; line-height:1.25; margin:0 0 8px; }
+  .lede { color:var(--muted); margin:0 0 26px; max-width:66ch; }
+  .big { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:0 0 26px; }
+  .big .row { display:flex; gap:34px; flex-wrap:wrap; }
+  .big b { display:block; font-size:1.7rem; line-height:1.1; }
+  .big .usd b { color:var(--usd); }
+  .big .egp b { color:var(--egp); }
+  .big span { color:var(--muted); font-size:.9rem; }
+  .big p { margin:14px 0 0; color:var(--muted); font-size:.93rem; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:0 0 22px; }
+  .panel h2 { font-size:1.05rem; margin:0 0 4px; }
+  .panel .sub { color:var(--muted); font-size:.9rem; margin:0 0 12px; }
+  svg { width:100%; height:auto; display:block; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:16px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+  table { width:100%; border-collapse:collapse; margin-top:6px; font-size:.92rem; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.02em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  footer { margin:30px 0 0; color:var(--muted); font-size:.88rem; }
+  footer p { margin:0 0 10px; }
+  code { background:#eef2f6; padding:1px 5px; border-radius:4px; font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>What a devaluation costs an importer</h1>
+  <p class="lede">An importer does not ask what the exchange rate is. They ask what next month's purchases will cost in pounds. Egypt's monthly trade, July 2021 to June 2025, while the pound went from 15.7 to 50.0 against the dollar.</p>
+
+  <div class="big">
+    <div class="row">
+      <div class="usd"><b id="usdBig">-12%</b><span>the dollar import bill, twelve months on</span></div>
+      <div class="egp"><b id="egpBig">+32%</b><span>the pound import bill, same months</span></div>
+    </div>
+    <p>Average path after the four months in which the pound fell more than 8% in one month: April 2022, November 2022, January 2023, March 2024. A 1% fall in the pound moves the dollar bill by +0.105 (standard error 0.298), which is not measurably at all, so the pound bill carries the fall almost in full.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Twelve months after a devaluation</h2>
+    <p class="sub">Average of the four episodes, log change against the month before each one.</p>
+    <svg id="path" viewBox="0 0 720 320" role="img" aria-label="Dollar import bill and pound import bill after a devaluation"></svg>
+    <div class="legend">
+      <span><i style="background:#1b5e8c"></i>dollar import bill</span>
+      <span><i style="background:#b3541e"></i>pound import bill</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>The two bills over the whole period</h2>
+    <p class="sub">Both indexed to 100 in July 2021. The gap between the lines is the exchange rate.</p>
+    <svg id="series" viewBox="0 0 720 300" role="img" aria-label="Monthly import bill in dollars and in pounds, indexed to 100"></svg>
+    <table>
+      <thead><tr><th>Episode</th><th class="num">Rate that month</th><th class="num">Fall in the pound</th></tr></thead>
+      <tbody id="episodes"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p><b>How it was measured.</b> The pound bill is the dollar bill times the rate, by definition, so the only question with content is whether the dollar bill falls when the pound does. It does not, on impact: the regression of the monthly change in the dollar bill on the monthly change in the rate gives +0.105 with a standard error of 0.298 over 46 months. The pound bill therefore moves about 1.1 for every 1 the pound falls, against a mechanical baseline of 1.0.</p>
+    <p><b>What it is not.</b> Not a price pass-through study. No free source has Egyptian import prices: the World Bank's import price index for Egypt stops in 2011, and UN Comtrade reports no net weight for Egypt's imports, so value per tonne cannot be built. This measures the bill, not the unit price. Four events with overlapping windows, and the official rate understates the pound in 2022 to 2024 when a parallel market traded higher.</p>
+    <p><code>github.com/Fahm12/egypt-import-bill</code> · <code>python -m src.build</code> reproduces every number here. Sources: World Bank GEM for the monthly rate, UN Comtrade for monthly imports.</p>
+  </footer>
+</main>
+
+<script>
+const W = 720;
+const color = { usd: "#1b5e8c", egp: "#b3541e" };
+
+function line(svg, points, stroke, width) {
+  svg.insertAdjacentHTML("beforeend",
+    `<polyline points="${points}" fill="none" stroke="${stroke}" stroke-width="${width}"/>`);
+}
+
+function drawPath(paths) {
+  const svg = document.getElementById("path");
+  const L = 52, R = 14, T = 14, B = 36, H = 320;
+  const steps = Object.keys(paths).map(Number).sort((a, b) => a - b);
+  const values = steps.flatMap(s => [paths[s].usd, paths[s].egp]);
+  const lo = -0.4, hi = 0.5;
+  const x = s => L + (s - 0) / (steps[steps.length - 1]) * (W - L - R);
+  const y = v => H - B - (v - lo) / (hi - lo) * (H - T - B);
+  let out = [];
+  for (let value = lo; value <= hi + 1e-9; value += 0.1) {
+    out.push(`<line x1="${L}" y1="${y(value)}" x2="${W - R}" y2="${y(value)}" stroke="#e7edf2"/>`);
+    out.push(`<text x="${L - 8}" y="${y(value) + 4}" text-anchor="end" font-size="11" fill="#5b6b7a">${Math.round(value * 100)}%</text>`);
+  }
+  out.push(`<line x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}" stroke="#9aa8b5" stroke-dasharray="4 4"/>`);
+  for (const s of steps) {
+    if (s % 3 === 0) out.push(`<text x="${x(s)}" y="${H - B + 18}" text-anchor="middle" font-size="11" fill="#5b6b7a">${s}</text>`);
+  }
+  out.push(`<text x="${W / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="#5b6b7a">months after the devaluation</text>`);
+  svg.innerHTML = out.join("");
+  line(svg, steps.map(s => `${x(s)},${y(paths[s].usd)}`).join(" "), color.usd, 2.6);
+  line(svg, steps.map(s => `${x(s)},${y(paths[s].egp)}`).join(" "), color.egp, 2.6);
+}
+
+function drawSeries(series) {
+  const svg = document.getElementById("series");
+  const L = 52, R = 14, T = 14, B = 34, H = 300;
+  const usd0 = series[0].usd, egp0 = series[0].egp;
+  const usd = series.map(r => r.usd / usd0 * 100);
+  const egp = series.map(r => r.egp / egp0 * 100);
+  const hi = Math.ceil(Math.max(...usd, ...egp) / 100) * 100;
+  const lo = 0;
+  const x = i => L + i / (series.length - 1) * (W - L - R);
+  const y = v => H - B - (v - lo) / (hi - lo) * (H - T - B);
+  let out = [];
+  for (let value = lo; value <= hi; value += 100) {
+    out.push(`<line x1="${L}" y1="${y(value)}" x2="${W - R}" y2="${y(value)}" stroke="#e7edf2"/>`);
+    out.push(`<text x="${L - 8}" y="${y(value) + 4}" text-anchor="end" font-size="11" fill="#5b6b7a">${Math.round(value)}</text>`);
+  }
+  series.forEach((row, i) => {
+    if (i % 12 === 0) out.push(`<text x="${x(i)}" y="${H - B + 18}" text-anchor="middle" font-size="11" fill="#5b6b7a">${row.month}</text>`);
+  });
+  svg.innerHTML = out.join("");
+  line(svg, usd.map((v, i) => `${x(i)},${y(v)}`).join(" "), color.usd, 2.2);
+  line(svg, egp.map((v, i) => `${x(i)},${y(v)}`).join(" "), color.egp, 2.2);
+}
+
+fetch("data.json").then(r => r.json()).then(data => {
+  const last = data.paths["12"];
+  if (last) {
+    document.getElementById("usdBig").textContent = `${Math.round(last.usd * 100)}%`;
+    document.getElementById("egpBig").textContent = `+${Math.round(last.egp * 100)}%`;
+  }
+  drawPath(data.paths);
+  drawSeries(data.series);
+  document.getElementById("episodes").innerHTML = data.episodes.map(e => `
+    <tr><td>${e.month}</td><td class="num">${e.fx.toFixed(2)}</td><td class="num">${e.fx_1m}%</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

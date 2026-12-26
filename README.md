@@ -13,7 +13,9 @@ Four months in that window saw the pound fall more than 8% against the dollar in
 
 And in the month-by-month regression, a 1% fall in the pound moves the dollar bill by **+0.105** (standard error 0.298), which is to say not measurably at all. Since the pound bill is the dollar bill times the rate, that leaves the pound bill rising **1.1% for every 1% the pound falls**. The baseline for comparison is the mechanical one: if the dollar bill never moved, the pound bill would rise exactly 1.0 for 1.0.
 
-`python -m src.build` prints all of it, and `reports/metrics.json` holds the numbers with their standard errors.
+`python -m src.build` prints all of it, `reports/metrics.json` holds the numbers with their standard errors, and 8 tests cover the identity, the series, the estimator and the episode logic.
+
+Demo: https://fahm12.github.io/egypt-import-bill/
 
 ## What this is not
 

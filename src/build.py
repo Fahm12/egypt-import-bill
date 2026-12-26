@@ -164,6 +164,29 @@ def main() -> None:
     }
     (REPORTS / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
+    DOCS = ROOT / "docs"
+    DOCS.mkdir(exist_ok=True)
+    series = [
+        {"month": row.month, "fx": round(float(row.fx), 3),
+         "usd": round(float(row.imports_usd) / 1e9, 3),
+         "egp": round(float(row.imports_egp) / 1e9, 3)}
+        for row in frame.itertuples()
+    ]
+    (DOCS / "data.json").write_text(json.dumps({
+        "series": series,
+        "episodes": events.to_dict(orient="records"),
+        "paths": {str(step): {"usd": float(row.usd), "egp": float(row.egp)}
+                  for step, row in (paths.iterrows() if not paths.empty else [])},
+        "summary": {
+            "months": summary["months"], "first": summary["first_month"],
+            "last": summary["last_month"], "fx_first": summary["fx_first"],
+            "fx_last": summary["fx_last"],
+            "usd_same_month": results["usd_bill_same_month"],
+            "usd_same_month_se": results["usd_bill_same_month_se"],
+            "implied_egp": results["implied_egp_bill_same_month"],
+        },
+    }, indent=1), encoding="utf-8")
+
     print(f"{summary['months']} months, {summary['first_month']} to {summary['last_month']}")
     print(f"pound: {summary['fx_first']} to {summary['fx_last']} EGP per USD")
     print("\nresponse of the dollar import bill to a 1% fall in the pound:")
