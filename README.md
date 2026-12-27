@@ -1,5 +1,7 @@
 # What a devaluation costs an importer
 
+**Built by Fahmy Waleed** · [LinkedIn](https://www.linkedin.com/in/fahmy-waleed/) · [GitHub](https://github.com/Fahm12)
+
 An importer does not ask what the exchange rate is. They ask what next month's purchases will cost in pounds. Those are different questions, because the dollar bill does not sit still when the pound falls: volumes drop, orders are deferred, the mix shifts. This measures the gap between the two on Egypt's own monthly trade.
 
 Data: 48 months, July 2021 to June 2025, during which the official rate went from **15.7 to 50.0 EGP per dollar**.
